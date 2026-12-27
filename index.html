@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic homepage of Zhijun (George) Qiao, President’s Endowed Professor at The University of Texas Rio Grande Valley.">
+  <title>Zhijun (George) Qiao | UTRGV</title>
+  <style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-soft: #fbfbfc;
+  --ink: #1f2933;
+  --muted: #5f6b76;
+  --line: #e3e7eb;
+  --accent: #b64a1b;
+  --accent-dark: #7d2f12;
+  --navy: #18334d;
+  --shadow: 0 14px 35px rgba(28, 45, 61, 0.08);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+.nav {
+  max-width: 1160px;
+  margin: 0 auto;
+  min-height: 58px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.brand { font-weight: 700; letter-spacing: .2px; margin-right: auto; white-space: nowrap; }
+.nav a { color: #f7fafc; text-decoration: none; font-size: .93rem; }
+.nav a:hover { color: #ffd7c4; }
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f4f1 65%, #f0e4dd 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 58px 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 54px;
+  align-items: center;
+}
+.eyebrow { color: var(--accent); text-transform: uppercase; font-weight: 700; font-size: .8rem; letter-spacing: .12em; }
+h1 { margin: 6px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; color: var(--navy); }
+.role { margin: 0 0 9px; font-size: 1.25rem; font-weight: 650; }
+.affiliation { margin: 0 0 22px; color: var(--muted); font-size: 1.02rem; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 18px 0 24px; color: var(--muted); }
+.contact-row a { text-decoration: none; font-weight: 600; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); text-decoration: none; font-weight: 650; box-shadow: 0 2px 7px rgba(0,0,0,.03); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { transform: translateY(-1px); }
+.portrait-wrap { text-align: center; }
+.portrait { width: 230px; max-width: 100%; aspect-ratio: 547 / 640; object-fit: cover; object-position: center 20%; border-radius: 16px; border: 6px solid #fff; box-shadow: 0 18px 38px rgba(26, 42, 58, .18); }
+.portrait-caption { margin-top: 9px; font-size: .78rem; color: var(--muted); }
+main { max-width: 1160px; margin: 0 auto; padding: 34px 24px 62px; }
+#course-history { scroll-margin-top: 78px; }
+.section { scroll-margin-top: 78px; margin: 0 0 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.section-head { padding: 22px 26px 8px; }
+h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; color: var(--navy); }
+.section-body { padding: 8px 26px 26px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.card { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+.card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--navy); }
+.card p { margin: 7px 0; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pill { background: #f2f4f6; border: 1px solid #e1e5e9; border-radius: 999px; padding: 6px 10px; font-size: .88rem; color: #34414d; }
+.service-list, .resource-list, .workshop-list { margin: 0; padding-left: 20px; }
+.service-list li, .resource-list li, .workshop-list li { margin: 7px 0; }
+.schedule { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.schedule th, .schedule td { text-align: left; vertical-align: top; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+.schedule th { background: #f3f5f7; color: var(--navy); font-size: .92rem; }
+.schedule tr:last-child td { border-bottom: 0; }
+.small { color: var(--muted); font-size: .9rem; }
+.notice { border-left: 4px solid var(--accent); background: #fff8f4; padding: 13px 16px; border-radius: 0 10px 10px 0; margin: 12px 0 18px; }
+details { border-top: 1px solid var(--line); padding: 0 26px; }
+details:last-child { padding-bottom: 8px; }
+summary { cursor: pointer; padding: 17px 0; font-weight: 700; color: var(--navy); }
+details[open] summary { color: var(--accent-dark); }
+.details-content { padding: 0 0 20px; }
+.course-columns { columns: 2; column-gap: 36px; }
+.course-columns span { display: block; break-inside: avoid; margin: 0 0 6px; text-decoration: none; }
+footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 28px 20px 38px; font-size: .88rem; }
+@media (max-width: 880px) {
+  .nav { flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 10px 12px; }
+  .brand { width: 100%; margin: 0; text-align: center; }
+  .nav a { font-size: .86rem; padding: 3px 0; }
+  .section, #course-history { scroll-margin-top: 130px; }
+  .hero-inner > *, .card, .grid-2 > * { min-width: 0; }
+  .schedule { table-layout: fixed; overflow-wrap: anywhere; }
+  .schedule td:first-child, .schedule th:first-child { width: 42%; }
+  .card { overflow-wrap: anywhere; }
+  .hero-inner { grid-template-columns: 1fr; gap: 30px; text-align: center; padding-top: 40px; }
+  .contact-row, .buttons { justify-content: center; }
+  .portrait-wrap { order: -1; }
+  .portrait { width: 190px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  .hero-inner { padding-left: 18px; padding-right: 18px; }
+  .section-head, .section-body, details { padding-left: 18px; padding-right: 18px; }
+  .schedule { font-size: .92rem; }
+  .nav { gap: 3px 12px; }
+  .nav a { font-size: .80rem; }
+  .schedule th, .schedule td { padding: 11px 8px; }
+  .course-columns { columns: 1; }
+}
+@media print {
+  .topbar { display: none; }
+  body { background: #fff; }
+  .section { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <span class="brand">Zhijun (George) Qiao</span>
+      <a href="#research">Research</a>
+      <a href="#service">Service</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#programs">Programs</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Academic Homepage</div>
+        <h1>Zhijun (George) Qiao, Ph.D.</h1>
+        <p class="role">President’s Endowed Professor</p>
+        <p class="affiliation"><a href="https://www.utrgv.edu/cos/schools-and-departments/mathematical-and-statistical-sciences/">School of Mathematical and Statistical Sciences</a><br>
+        <a href="https://www.utrgv.edu/">The University of Texas Rio Grande Valley</a> · Edinburg, Texas 78539</p>
+        <div class="contact-row">
+          <a href="mailto:zhijun.qiao@utrgv.edu">zhijun.qiao@utrgv.edu</a>
+          <span>956-665-3406</span>
+          <span>EMAGC 3.722</span>
+          <a href="https://utrgv.zoom.us/my/zhijun.qiao">Zoom</a>
+        </div>
+        <div class="buttons">
+          <a class="btn primary" href="https://www.utrgv.edu/cos/_files/documents/pdf/smss-faculty-catalog.pdf#page=11">UTRGV Profile</a>
+          <a class="btn" href="mailto:zhijun.qiao@utrgv.edu?subject=Request%20for%20curriculum%20vitae">Request CV</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=612SbxwAAAAJ&amp;hl=en&amp;view_op=list_works&amp;sortby=pubdate">Publications</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=612SbxwAAAAJ&amp;hl=en">Google Scholar</a>
+          <a class="btn" href="https://orcid.org/0000-0002-5578-6181">ORCID</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="qiao-photo.png" alt="Portrait of Zhijun (George) Qiao">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="research">
+      <div class="section-head"><h2>Research &amp; Education</h2></div>
+      <div class="section-body grid-2">
+        <article class="card">
+          <h3>Research</h3>
+          <p><strong>Areas:</strong> Applied Mathematics and Nonlinear Mathematical Physics.</p>
+          <p><strong>Interests:</strong> Integrable systems, solitons, inverse problems for Maxwell equations, radar image and signal processing, Synthetic Aperture Radar (SAR), and Inverse Synthetic Aperture Radar (ISAR) image reconstruction.</p>
+          <div class="pill-row">
+            <span class="pill">Integrable Systems</span><span class="pill">Solitons</span><span class="pill">Inverse Problems</span><span class="pill">SAR / ISAR</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Education</h3>
+          <p><strong>Ph.D., Mathematics</strong><br><a href="https://math.fudan.edu.cn/">Institute of Mathematics</a>, <a href="https://www.fudan.edu.cn/">Fudan University</a><br>February 1995 – June 1997</p>
+          <h3 style="margin-top:18px">Research Profiles</h3>
+          <p><a href="https://scholar.google.com/citations?user=612SbxwAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Zhijun_Qiao">ResearchGate</a> · <a href="https://orcid.org/0000-0002-5578-6181">ORCID 0000-0002-5578-6181</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="service">
+      <div class="section-head"><h2>Academic Service</h2></div>
+      <div class="section-body">
+        <ul class="service-list">
+          <li><strong>Editor-in-Chief</strong>, <a href="https://link.springer.com/journal/44198/editorial-board">Journal of Nonlinear Mathematical Physics</a></li>
+          <li><strong>Editor</strong>, <a href="https://onlinelibrary.wiley.com/page/journal/14679590/homepage/editorialboard.html">Studies in Applied Mathematics</a></li>
+          <li><strong>Editor</strong>, <a href="https://jaac.ijournals.cn/ch/reader/view_fixed_content.aspx?id=editorialteam">Journal of Applied Analysis and Computation</a></li>
+          <li><strong>Editor</strong>, <a href="https://www.global-sci.com/jnma/about/editorial-board">Journal of Nonlinear Modeling and Analysis</a></li>
+          <li><strong>Advisor</strong>, <a href="https://sites.google.com/view/spie-utrgv/home">SPIE UTRGV Chapter</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="teaching">
+      <div class="section-head"><h2>Teaching</h2></div>
+      <div class="section-body">
+        <div class="notice"><strong>Summer 2026 office hours:</strong> Mondays &amp; Wednesdays, 5:15–6:15 p.m., or by appointment · EMAGC 3.722 or <a href="https://utrgv.zoom.us/my/zhijun.qiao">Zoom</a>.</div>
+        <h3>Summer 2026 Course Schedule</h3>
+        <p class="small">To find a published syllabus, search the <a href="https://utrgv.simplesyllabus.com/en-US/syllabus-library">UTRGV Syllabus Library</a> by term and course number.</p>
+        <table class="schedule">
+          <thead><tr><th>Schedule</th><th>Course</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Monday–Friday</strong><br>4:45–6:15 p.m.<br><span class="small">EMAGC 1.208 · Hybrid · Zoom 2824166420</span></td><td><strong>MATH 4346.01R — Integral Transforms</strong><br><a href="https://utrgv.simplesyllabus.com/en-US/syllabus-library">Find syllabus</a> · Notes available in Brightspace</td></tr>
+            <tr><td><strong>Monday–Friday</strong><br>Research for Dissertation<br><span class="small">EMAGC 3.722 or Zoom 2824166420</span></td><td><strong>MATH 8398.2ET — Interdisciplinary Research</strong><br><a href="https://utrgv.simplesyllabus.com/en-US/syllabus-library">Find syllabus</a> · Notes available in Brightspace</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Spring 2026 courses and research meetings</summary>
+        <div class="details-content">
+          <table class="schedule">
+            <tbody>
+              <tr><td><strong>MW 12:30–1:45 p.m.</strong><br><span class="small">EMAGC 2.410</span></td><td><strong>MATH 3341.01 — Differential Equations</strong><br><a href="https://utrgv.simplesyllabus.com/en-US/syllabus-library">Find syllabus</a></td></tr>
+              <tr><td><strong>MW 6:30–7:45 p.m.</strong><br><span class="small">EMAGC 2.410 or Zoom 2824166420</span></td><td><strong>MATH 3341.06R — Differential Equations</strong><br><a href="https://utrgv.simplesyllabus.com/en-US/syllabus-library">Find syllabus</a></td></tr>
+              <tr><td><strong>Thursday 3:00–4:00 p.m.</strong><br><span class="small">EMAGC 3.722 or Zoom</span></td><td><strong>Dean’s Fellow Research — YH Chen</strong></td></tr>
+              <tr><td><strong>Thursday · TBA</strong></td><td><strong>Integrable Systems and Nonlinear Mechanics Seminar</strong><br><span class="small">Graduate students, faculty &amp; scholars</span></td></tr>
+              <tr><td><strong>Thursday · TBA</strong><br><span class="small">EMAGC 3.722</span></td><td><strong>Meeting with Ph.D. students</strong></td></tr>
+              <tr><td><strong>Friday · TBA</strong></td><td><strong>SPIE Chapter Seminar</strong><br><span class="small">Students, faculty &amp; scholars</span></td></tr>
+              <tr><td><strong>Friday · TBA</strong></td><td><strong>Graduate Research Development Seminar</strong><br><span class="small">Graduate students, faculty &amp; scholars</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details id="course-history">
+        <summary>Courses taught in previous years</summary>
+        <div class="details-content course-columns"><span>Math 9100 – Dissertation Extension</span><span>Math 8398 – Interdisciplinary Research</span><span>Math 8378 – Advanced Inverse Problem and Image Reconstructions</span><span>Math 8363 – Solitons and Integrable Models</span><span>Math 7301 – Thesis II</span><span>Math 7300 – Thesis I</span><span>Math 7100 – Thesis Extension</span><span>Univ 6100 – Comprehensive Exam Extension</span><span>Math 6399 – Special Topics: Solitons and Integrable Systems in Mathematics</span><span>Math 6399 – Special Topics: Boundary Value Problems</span><span>Math 6391 – Master’s Project</span><span>Math 6378 – Inverse Problem and Image Reconstructions</span><span>Math 6369 – Mathematical Methods</span><span>Math 6363 – Integrable Systems</span><span>Math 6362 – Fourier Analysis</span><span>Math 6360 – Ordinary Differential Equations</span><span>Math 6339 – Complex Analysis</span><span>Math 4391 – Research Experience in Math</span><span>Math 4390 – Math Project</span><span>Math 4346 – Integral Transforms</span><span>Math 4344 – Boundary Value Problems</span><span>Math 4342 – Complex Variables</span><span>Math 3352 – Modern Geometry I</span><span>Math 3350 – Introduction to Mathematical Proofs</span><span>Math 3341 – Differential Equations</span><span>Math 2318 – Linear Algebra</span><span>Math 2415 – Calculus III</span><span>Math 2414 – Calculus II</span><span>Math 2413 – Calculus I</span><span>Math 2412 – Pre-Calculus</span><span>Math 1325 – Business Calculus</span><span>Math 1314 – College Algebra</span><span>Math 0320 – Intermediate Algebra</span></div>
+      </details>
+    </section>
+
+    <section class="section" id="programs">
+      <div class="section-head"><h2>Research Programs, Grants &amp; Seminars</h2></div>
+      <div class="section-body">
+        <h3>Current Research Grant Activities</h3>
+        <p>Fulbright Specialist Program; collaborative endowed program with diverse scientists; Ph.D./DGA/GTA research projects in nonlinear sciences; and two GAANN programs in cooperation with Electrical and Computer Engineering and Computer Science. Students interested in these opportunities may contact <a href="mailto:zhijun.qiao@utrgv.edu">zhijun.qiao@utrgv.edu</a>.</p>
+        <h3 style="margin-top:22px">Current Seminars</h3>
+        <ul class="service-list">
+          <li><strong>Integrable System and Nonlinear Sciences Seminar</strong> — EPP/SRP Project; students, faculty &amp; scholars.</li>
+          <li><strong>GRDS</strong> — Ph.D./DGA/GTA Thesis Research and Advisement Seminar.</li>
+          <li><strong>ASA / SPIE Chapter Seminar</strong> — students, faculty &amp; scholars.</li>
+        </ul>
+      </div>
+      <details>
+        <summary>Past research grants</summary>
+        <div class="details-content">
+          <p><strong>DoED GAANN Project ($666K, 2012–2016).</strong> Graduate Assistance in Areas of National Need, supporting graduate students with excellent records who demonstrate financial need and plan to pursue the highest degree available in mathematics.</p>
+          <p><strong>THECB Project ($145K, 2010–2013).</strong> Fourier Integral Operation and Its Applications in Synthetic Aperture Radar (SAR) Image Restoration.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Program workshops</summary>
+        <div class="details-content">
+          <p class="small"><a href="mailto:zhijun.qiao@utrgv.edu?subject=Request%20for%20archived%20workshop%20materials">Request a workshop program by email</a>.</p>
+          <ul class="workshop-list">
+            <li>2016 Fall Visiting Scholars, Faculty, and Students Workshop on Mathematics and Applications</li>
+            <li>2015 Fall Visiting Scholar Workshop on Differential Equations and Dynamical Systems with Applications in Physics and Biology</li>
+            <li>2014 Fall Visiting Scholar Workshop on Pure Mathematics, Applied Mathematics, and Applications in Physics and Engineering</li>
+            <li>2013 Spring Workshop on Applied Analysis and Differential Equations</li>
+            <li>2012 Spring Workshop on Integrable Systems and Solitons</li>
+            <li>2011 Fall Workshop on Frontier Studies on Integrable Systems and Applications</li>
+            <li>2011 Summer Workshop on Applied Mathematics and Image Processing</li>
+            <li>2010 Applied Math and Analysis for Radar Data and Image Workshop</li>
+            <li>2008 Solitons and Integrable Systems Workshop</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Past program seminars</summary>
+        <div class="details-content">
+          <ul class="service-list">
+            <li>DoED-GAANN and NHARP Program Student Training and Supervision Seminars (2012–present)</li>
+            <li>DoD/NHARP Student Training and Supervision Seminar (2008–2012)</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="section-head"><h2>Academic Resources</h2></div>
+      <div class="section-body grid-2">
+        <div class="card">
+          <h3>Documents</h3>
+          <ul class="resource-list">
+            <li><a href="mailto:zhijun.qiao@utrgv.edu?subject=Request%20for%20curriculum%20vitae">Curriculum Vitae (request by email)</a></li>
+            <li><a href="mailto:zhijun.qiao@utrgv.edu?subject=Request%20for%20Research%20Statement">Research Statement (request by email)</a></li>
+            <li><a href="mailto:zhijun.qiao@utrgv.edu?subject=Request%20for%20Teaching%20Statement">Teaching Statement (request by email)</a></li>
+            <li><a href="https://scholar.google.com/citations?user=612SbxwAAAAJ&amp;hl=en&amp;view_op=list_works&amp;sortby=pubdate">Publications by date on Google Scholar</a></li>
+            <li><a href="mailto:zhijun.qiao@utrgv.edu?subject=Solitons%20Maple%20files">Solitons — Maple files (request by email)</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Teaching Archive</h3>
+          <p><a href="#course-history">Courses taught in previous years</a></p>
+          <p class="small">For earlier course schedules or workshop materials, <a href="mailto:zhijun.qiao@utrgv.edu?subject=Request%20for%20course%20or%20workshop%20materials">contact me by email</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showCourseHistory() {
+      if (location.hash === "#course-history") document.getElementById("course-history").open = true;
+    }
+    window.addEventListener("hashchange", showCourseHistory);
+    showCourseHistory();
+  </script>
+  <footer>
+    Zhijun (George) Qiao · School of Mathematical and Statistical Sciences · The University of Texas Rio Grande Valley<br>
+    Last updated August 2026
+  </footer>
+</body>
+</html>
